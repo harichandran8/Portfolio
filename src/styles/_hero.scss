@@ -1,0 +1,35 @@
+.hero { height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; }
+.field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; opacity: 0; transition: opacity 1.2s; }
+.field.live { opacity: 1; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -3; background: radial-gradient(60% 55% at 50% 42%, rgba(123, 92, 255, 0.34), transparent 70%); }
+.hero::after { content: ""; position: absolute; inset: 55% 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--ink) 92%); }
+
+.hero-name { position: absolute; top: 13svh; left: 0; width: 100%; max-width: none; display: flex; justify-content: center; font: 400 18.4vw/1 var(--f-display); white-space: nowrap; user-select: none; }
+.hero-name span { display: inline-block; }
+.js .hero-name span { transform: translateY(0.4em); opacity: 0; transition: transform 1.2s var(--ease), opacity 0.6s; transition-delay: calc(var(--i) * 45ms); }
+.js .hero.go .hero-name span { transform: none; opacity: 1; }
+
+.hero-figure { position: absolute; bottom: 0; left: 0; right: 0; margin-inline: auto; height: min(74svh, 108vw); aspect-ratio: 903 / 1195; -webkit-mask-image: linear-gradient(#000 78%, transparent 99%); mask-image: linear-gradient(#000 78%, transparent 99%); }
+.hero-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.hero-figure .colour { -webkit-mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 30%), #000 60%, transparent 100%); mask-image: radial-gradient(circle var(--r, 0px) at var(--mx, 50%) var(--my, 30%), #000 60%, transparent 100%); }
+.hero-figure:hover { --r: 170px; }
+.js .hero-figure { opacity: 0; transition: opacity 1.1s 0.25s; }
+.js .hero.go .hero-figure { opacity: 1; }
+
+.hero-say, .hero-act { position: absolute; z-index: 2; bottom: clamp(1.5rem, 6svh, 4.5rem); width: min(27vw, 25rem); }
+.hero-say { left: var(--pad); }
+.hero-say h1 { font: italic 500 clamp(2rem, 4.1vw, 4.2rem)/1.08 var(--f-serif); margin-bottom: 1rem; }
+.hero-say p { color: #c9c7d1; font-size: 1rem; }
+.hero-act { right: var(--pad); display: flex; flex-direction: column; gap: 0.9rem; align-items: flex-start; font-size: 1rem; }
+.hero-act .row { gap: 0.6rem; }
+.open, .status { display: flex; align-items: center; gap: 0.55rem; font-weight: 600; }
+.open i, .status i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #5ee6a0; }
+.js .hero-act { opacity: 0; transition: opacity 0.9s 0.7s; }
+.js .hero.go .hero-act, .js .hero.go .hero-say { opacity: 1; }
+.js .hero-say p { opacity: 0; transition: opacity 0.9s 0.6s; }
+.js .hero.go .hero-say p { opacity: 1; }
+
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.08em 0.12em; margin: 0 -0.08em -0.12em; }
+.w > span { display: inline-block; }
+.js .w > span { transform: translateY(115%); transition: transform 1s var(--ease); transition-delay: calc(0.35s + var(--i) * 70ms); }
+.js .go .w > span { transform: none; }
