@@ -5,7 +5,7 @@ export const me = {
   role: "Full-Stack Developer",
   stack: "MERN, TypeScript and AI integration",
   location: "Kerala, India",
-  email: "minichandranmini08175@gmail.com",
+  email: "builtwithhari@gmail.com",
   phone: "+91 7510300210",
   linkedin: "https://www.linkedin.com/in/harichandrancm/",
   github: "https://github.com/harichandran8",
@@ -28,6 +28,7 @@ export type Project = {
   stack: string[]; built: string[]; planned: string[]; decisions: string[];
   flow: { name: string; detail: string }[];
   links: { label: string; href: string }[];
+  preview?: { src: string; alt: string };
   screenshots: { src: string; alt: string }[]; // add files under /public/images
   challenges: { problem: string; fix: string }[]; // shown once you add real ones
 };
@@ -107,6 +108,45 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub profile", href: "https://github.com/harichandran8" }],
     screenshots: [],
+    challenges: [],
+  },
+  {
+    id: "elara",
+    title: "ELARA",
+    full: "Fictional coastal resort website concept",
+    status: "Completed and deployed · Fictional concept",
+    live: true,
+    summary: "A polished, responsive resort concept that pairs a cinematic coastal story with considered interactions and motion.",
+    problem: "A resort website needs to create a sense of place while making stays, experiences and enquiries easy to explore across screen sizes.",
+    solution: "A complete editorial-style resort concept with a cinematic hero, accommodation details, scroll-led experiences, a photo journal, dining and destination sections, and enquiry calls to action.",
+    role: "I designed and built the responsive frontend, section layouts, interactions and animation system.",
+    stack: ["Next.js", "React", "TypeScript", "Sass", "GSAP", "Lenis", "Framer Motion", "Vercel"],
+    built: [
+      "Responsive, image-led layouts for desktop and mobile",
+      "Accommodation detail dialogs and an interactive photo journal",
+      "Scroll-based experience storytelling and parallax image reveals",
+      "Smooth scrolling, entrance transitions and reduced-motion support",
+      "Destination, dining and enquiry sections in a complete homepage",
+    ],
+    planned: [],
+    decisions: [
+      "Local display and body fonts support the resort’s editorial visual identity.",
+      "Next.js image handling serves responsive, optimized imagery.",
+      "GSAP and ScrollTrigger coordinate scroll-led transitions; Lenis provides smooth scrolling.",
+      "The project is a fictional design concept, not a real resort or client engagement.",
+    ],
+    flow: [
+      { name: "The stay", detail: "Accommodation stories" },
+      { name: "Experiences", detail: "Scroll-led moments" },
+      { name: "The journal", detail: "Interactive photo gallery" },
+      { name: "The destination", detail: "Varkala and enquiry" },
+    ],
+    links: [
+      { label: "Live website", href: "https://elara-resort.vercel.app/" },
+      { label: "GitHub repository", href: "https://github.com/harichandran8/elara-resort" },
+    ],
+    preview: { src: "/images/elara-homepage.webp", alt: "Screenshot of the ELARA coastal resort concept homepage, with its navigation and sunset coast hero" },
+    screenshots: [{ src: "/images/elara-homepage.webp", alt: "ELARA homepage captured from the deployed website" }],
     challenges: [],
   },
 ];

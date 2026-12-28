@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { experiments, me, projects, type Project } from "@/content/portfolio";
 import { lockScroll } from "@/lib/scroll";
@@ -72,6 +73,7 @@ export default function Projects() {
       {projects.map((p) => (
         <article key={p.id} className={`project ${p.id}`} data-reveal>
           <button className="stage" data-cursor="Open" onClick={() => setOpen(p)} aria-label={`Open the ${p.title} case study`}>
+            {p.preview && <span className="project-preview"><Image src={p.preview.src} alt="" fill sizes="(max-width: 1100px) 92vw, 55vw" /></span>}
             <span className="giant" aria-hidden="true">{p.title}</span>
             <Flow p={p} />
           </button>

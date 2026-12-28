@@ -23,6 +23,11 @@
 .project.lmark .stage { order: 2; }
 .stage { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 520px; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 24px; overflow: hidden; text-align: left; background: linear-gradient(150deg, #2a1d70, #0f0d24 70%); transition: transform 0.5s var(--ease); }
 .lmark .stage { background: linear-gradient(210deg, #103c66, #0b111c 70%); }
+.elara .stage { background: linear-gradient(150deg, #211943, #0f0d24 70%); }
+.project-preview { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; background: #0f0d24; }
+.project-preview img { object-fit: cover; object-position: center; transition: scale 0.8s var(--ease); }
+.stage:hover .project-preview img { scale: 1.035; }
+.elara .giant { font-size: clamp(3.2rem, 9cqw, 7rem); }
 .giant { font: 400 clamp(4.5rem, 13vw, 12rem)/1 var(--f-display); white-space: nowrap; transition: translate 0.7s var(--ease); }
 .stage:hover .giant { translate: 0.6rem 0; }
 .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }

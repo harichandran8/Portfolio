@@ -7,6 +7,13 @@ const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 const fields = [["name", "Name", "text", "name"], ["email", "Email", "email", "email"], ["subject", "Subject", "text", "off"]] as const;
 type State = "idle" | "sending" | "sent" | "opened" | "failed";
 
+function gmailComposeHref(to: string, subject?: string, body?: string) {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to });
+  if (subject) params.set("su", subject);
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<State>("idle");
@@ -26,7 +33,7 @@ export default function Contact() {
 
     if (!endpoint) {
       const body = `${data.message}\n\n${data.name}\n${data.email}`;
-      window.location.href = `mailto:${me.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailComposeHref(me.email, data.subject, body), "_blank", "noopener,noreferrer");
       setState("opened");
       return;
     }
@@ -42,10 +49,10 @@ export default function Contact() {
   }
 
   const message = {
-    idle: endpoint ? "" : "This opens your email app with the message filled in.",
+    idle: endpoint ? "" : "This opens a Gmail draft with your message filled in.",
     sending: "Sending your message.",
     sent: "Message sent. Thank you, I'll reply by email.",
-    opened: `Your email app should be open. If it isn't, write to ${me.email}.`,
+    opened: `Your Gmail draft should be open. If it isn't, write to ${me.email}.`,
     failed: `The message didn't send. Email ${me.email} instead.`,
   }[state];
   const err = (k: string) => errors[k] && <small id={`${k}-err`}>{errors[k]}</small>;
@@ -58,7 +65,7 @@ export default function Contact() {
       <div className="cols">
         <div className="who" data-reveal>
           <p>A project, a technical challenge or a role on your team: I&apos;m glad to hear about it.</p>
-          <a className="mail" data-magnetic href={`mailto:${me.email}`}>{me.email}</a>
+          <a className="mail" data-magnetic href={gmailComposeHref(me.email)} target="_blank" rel="noreferrer">{me.email}</a>
           <div className="row">
             <a className="text" href={`tel:${me.phone.replace(/\s/g, "")}`}>{me.phone}</a>
             <a className="text" href={me.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
