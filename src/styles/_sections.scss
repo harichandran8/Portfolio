@@ -19,6 +19,7 @@
 .bio { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; max-width: 1100px; margin: 4rem auto 0; font: 400 clamp(1.15rem, 1.7vw, 1.45rem)/1.65 var(--f-serif); }
 
 .projects { padding: clamp(5rem, 11vw, 10rem) var(--pad); }
+.project-kicker { margin-top: 1.6rem; color: var(--muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .project { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-top: clamp(3.5rem, 8vw, 7rem); }
 .project.lmark .stage { order: 2; }
 .stage { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-height: 520px; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 24px; overflow: hidden; text-align: left; background: linear-gradient(150deg, #2a1d70, #0f0d24 70%); transition: transform 0.5s var(--ease); }
@@ -44,6 +45,26 @@
 .more { margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); padding-top: 2rem; }
 .more h3 { font: 500 1.6rem var(--f-serif); }
 .more ul { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; margin: 1rem 0; color: var(--muted); }
+.websites { min-width: 0; margin-top: clamp(5rem, 9vw, 8rem); border-top: 1px solid var(--line); padding-top: 2rem; }
+.websites-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+.websites-head .eyebrow { color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.websites-head h3 { margin-top: 0.2rem; font: 500 clamp(1.7rem, 3vw, 2.5rem)/1.1 var(--f-serif); }
+.website-nav { display: flex; gap: 0.5rem; }
+.website-nav .pill { width: 46px; min-height: 46px; padding: 0; font-size: 1.2rem; }
+.website-track { display: flex; align-items: stretch; gap: clamp(1rem, 2vw, 1.5rem); overflow-x: auto; padding: 0.15rem 0 1rem; scroll-snap-type: x mandatory; scroll-padding-inline: 1px; overscroll-behavior-x: contain; scrollbar-color: var(--violet) rgba(236, 235, 232, 0.12); scrollbar-width: thin; }
+.website-card { display: flex; flex: 0 0 calc((100% - clamp(1rem, 2vw, 1.5rem)) / 2); flex-direction: column; min-width: 0; padding: clamp(0.75rem, 1.5vw, 1.25rem); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(155deg, rgba(39, 32, 69, 0.76), rgba(15, 13, 36, 0.96) 72%); scroll-snap-align: start; }
+.website-preview { position: relative; display: block; flex: none; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; text-align: left; background: #0f0d24; }
+.website-preview img { object-fit: cover; transition: scale 0.7s var(--ease); }
+.website-preview:hover img, .website-preview:focus-visible img { scale: 1.035; }
+.preview-label { position: absolute; right: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.7rem; padding: 0.5rem 0.8rem; border: 1px solid rgba(236, 235, 232, 0.5); border-radius: 99px; background: rgba(8, 8, 12, 0.78); color: var(--paper); font-size: 0.78rem; font-weight: 600; opacity: 0; transform: translateY(5px); transition: opacity 0.25s, transform 0.25s var(--ease); }
+.website-preview:hover .preview-label, .website-preview:focus-visible .preview-label { opacity: 1; transform: none; }
+.website-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 0.7rem; padding: 1.25rem 0.25rem 0.25rem; }
+.website-copy .status { font-size: 0.78rem; line-height: 1.4; }
+.website-copy h3 { font: 400 clamp(2.5rem, 5vw, 4.5rem)/0.95 var(--f-display); text-transform: uppercase; }
+.website-name { color: var(--paper); font: 500 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 var(--f-serif); }
+.website-copy > p:not(.status):not(.website-name):not(.stack) { color: var(--muted); }
+.website-copy .stack { font-size: 0.85rem; }
+.website-copy .row { margin-top: auto; padding-top: 0.35rem; }
 
 .case { position: fixed; inset: 0; z-index: 70; background: var(--paper); color: #101014; overflow-y: auto; overscroll-behavior: contain; }
 .case .close { position: fixed; right: var(--pad); top: 1rem; background: #101014; border-color: #101014; color: var(--paper); z-index: 2; }

@@ -8,6 +8,7 @@
   .project { grid-template-columns: 1fr; }
   .project.lmark .stage { order: 0; }
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .website-card { flex-basis: min(78%, 560px); }
 }
 @media (max-width: 899px), (orientation: portrait) {
   .hero { min-height: 700px; }
@@ -33,11 +34,17 @@
   .track { flex-direction: column; overflow: visible; gap: 2rem; }
   .step { width: 100%; max-width: 480px; }
 }
+@media (max-width: 600px) {
+  .website-card { flex-basis: 88%; }
+  .websites-head { align-items: center; }
+  .website-copy .row { gap: 0.5rem 1rem; }
+}
 @media (max-width: 360px) {
   .orbit ul { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+  .website-track { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .loader { display: none; }
 }

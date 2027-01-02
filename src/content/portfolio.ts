@@ -24,6 +24,7 @@ export const nav = [
 
 export type Project = {
   id: string; title: string; full: string; status: string; live: boolean;
+  category?: "website";
   summary: string; problem: string; solution: string; role: string;
   stack: string[]; built: string[]; planned: string[]; decisions: string[];
   flow: { name: string; detail: string }[];
@@ -113,6 +114,7 @@ export const projects: Project[] = [
   {
     id: "elara",
     title: "ELARA",
+    category: "website",
     full: "Fictional coastal resort website concept",
     status: "Completed and deployed · Fictional concept",
     live: true,
@@ -149,9 +151,49 @@ export const projects: Project[] = [
     screenshots: [{ src: "/images/elara-homepage.webp", alt: "ELARA homepage captured from the deployed website" }],
     challenges: [],
   },
+  {
+    id: "formstate",
+    title: "FORMSTATE",
+    full: "Performance Club · Fictional fitness brand concept",
+    category: "website",
+    status: "Completed and deployed · Fictional concept",
+    live: true,
+    summary: "An immersive digital experience for a fictional premium fitness and athletic performance club, with bold editorial design, responsive layouts and considered frontend animation.",
+    problem: "A performance club needs a strong digital identity that helps visitors understand its training, coaches and membership options without losing the energy of the brand.",
+    solution: "A responsive brand experience that brings together training programs, facilities, trainer profiles, a timetable, membership plans, testimonials and an enquiry section.",
+    role: "I designed and built the frontend, responsive layouts and interactions for this personal portfolio concept.",
+    stack: ["Next.js", "React", "TypeScript", "SCSS Modules", "GSAP", "Framer Motion", "Lenis"],
+    built: [
+      "Responsive editorial layouts and an image-led training-club identity",
+      "Programs, facilities, trainer profiles and weekly timetable sections",
+      "Interactive membership plans, testimonials and enquiry form",
+      "GSAP and ScrollTrigger reveals, Framer Motion interactions and Lenis smooth scrolling",
+      "Reduced-motion support across the animation system",
+    ],
+    planned: [],
+    decisions: [
+      "Next.js Image handles the project’s local photography and responsive delivery.",
+      "GSAP and ScrollTrigger handle hero and scroll reveals; Framer Motion handles interactive section state.",
+      "Lenis is connected to the GSAP ticker and is disabled for reduced-motion preferences.",
+      "Brand, people, prices and testimonials are fictional; the enquiry form is a demo when no WhatsApp number is configured.",
+    ],
+    flow: [
+      { name: "Programs", detail: "Training paths and facilities" },
+      { name: "Coaches", detail: "Trainer profiles" },
+      { name: "Timetable", detail: "Weekly sessions" },
+      { name: "Membership", detail: "Plans and enquiry" },
+    ],
+    links: [
+      { label: "Live website", href: "https://formstate-performance-club.vercel.app/" },
+      { label: "GitHub repository", href: "https://github.com/harichandran8/formstate-performance-club" },
+    ],
+    preview: { src: "/images/formstate-homepage.webp", alt: "Screenshot of the FORMSTATE Performance Club homepage, with navigation, bold editorial headline and athlete photography" },
+    screenshots: [{ src: "/images/formstate-homepage.webp", alt: "FORMSTATE homepage captured from the deployed website" }],
+    challenges: [],
+  },
 ];
 
-export const experiments = ["MERN user management (JWT, bcrypt, Redux Toolkit)", "Zudio front end", "Starbucks front end", "MyKopiko clone", "Node login"];
+export const experiments = ["MERN user management (JWT, bcrypt, Redux Toolkit)", "Zudio front end", "Starbucks front end", "MyKopiko clone", "Node login", "Netflix clone", "OLX clone"];
 
 export const toolkit: { group: string; items: [string, string][] }[] = [
   { group: "Frontend", items: [["React", "R&PMS and the user management app"], ["TypeScript", "R&PMS"], ["JavaScript", "L.MARK and most of my work"], ["Redux Toolkit", "User management app"], ["EJS", "L.MARK storefront and admin"], ["HTML and CSS", "Responsive pages and front-end clones"]] },

@@ -50,7 +50,7 @@ function CaseStudy({ p, close }: { p: Project; close: () => void }) {
         <h3>The solution</h3><p>{p.solution}</p>
         <h3>My role</h3><p>{p.role}</p>
         <h3>How it fits together</h3><Flow p={p} />
-        {p.screenshots.map((s) => <img key={s.src} src={s.src} alt={s.alt} loading="lazy" />)}
+        {p.screenshots.map((s) => <Image key={s.src} src={s.src} alt={s.alt} width={1600} height={900} sizes="(max-width: 900px) calc(100vw - 2rem), 860px" loading="lazy" />)}
         <h3>Technical decisions</h3><ul>{p.decisions.map((d) => <li key={d}>{d}</li>)}</ul>
         {p.challenges.length > 0 && (
           <><h3>Challenges</h3>{p.challenges.map((c) => <p key={c.problem}><b>{c.problem}</b> {c.fix}</p>)}</>
@@ -64,13 +64,67 @@ function CaseStudy({ p, close }: { p: Project; close: () => void }) {
   );
 }
 
+function WebsiteCard({ p, open }: { p: Project; open: (project: Project) => void }) {
+  return (
+    <article className="website-card" data-reveal>
+      <button className="website-preview" onClick={() => open(p)} aria-label={`Open the ${p.title} case study`}>
+        {p.preview && <Image src={p.preview.src} alt="" fill sizes="(max-width: 600px) 88vw, (max-width: 1100px) 78vw, 46vw" />}
+        <span className="preview-label" aria-hidden="true">Open case study <span>↗</span></span>
+      </button>
+      <div className="website-copy">
+        <p className={`status${p.live ? " live" : ""}`}><i />{p.status}</p>
+        <h3>{p.title}</h3>
+        <p className="website-name">{p.full}</p>
+        <p>{p.summary}</p>
+        <p className="stack">{p.stack.join(", ")}</p>
+        <div className="row">
+          <button className="pill solid" data-magnetic onClick={() => open(p)}>Read the case study</button>
+          <Links p={p} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function StaticWebsites({ projects: items, open }: { projects: Project[]; open: (project: Project) => void }) {
+  const track = useRef<HTMLDivElement>(null);
+  const scroll = (direction: -1 | 1) => {
+    const node = track.current;
+    if (!node) return;
+    const card = node.querySelector<HTMLElement>(".website-card");
+    const gap = Number.parseFloat(getComputedStyle(node).columnGap) || 0;
+    node.scrollBy({ left: direction * ((card?.offsetWidth ?? node.clientWidth / 2) + gap), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
+  return (
+    <section className="websites" aria-labelledby="websites-title">
+      <header className="websites-head" data-reveal>
+        <div>
+          <p className="eyebrow">A different kind of build</p>
+          <h3 id="websites-title">Static websites</h3>
+        </div>
+        {items.length > 2 && <div className="website-nav" aria-label="Static website navigation">
+          <button className="pill" onClick={() => scroll(-1)} aria-label="Previous website">←</button>
+          <button className="pill" onClick={() => scroll(1)} aria-label="Next website">→</button>
+        </div>}
+      </header>
+      <div className="website-track" ref={track} role="region" aria-label="Static website projects" tabIndex={0}>
+        {items.map((p) => <WebsiteCard key={p.id} p={p} open={open} />)}
+      </div>
+    </section>
+  );
+}
+
 export default function Projects() {
   const [open, setOpen] = useState<Project | null>(null);
+  const featured = projects.filter((p) => p.category !== "website");
+  const websites = projects.filter((p) => p.category === "website");
   return (
     <section id="projects" className="projects">
       <h2 className="title" data-reveal>Things I&apos;ve built</h2>
       <p className="sub" data-reveal>Ideas get interesting once you start building them.</p>
-      {projects.map((p) => (
+      <p className="project-kicker" data-reveal>Featured applications</p>
+      {featured.map((p) => (
         <article key={p.id} className={`project ${p.id}`} data-reveal>
           <button className="stage" data-cursor="Open" onClick={() => setOpen(p)} aria-label={`Open the ${p.title} case study`}>
             {p.preview && <span className="project-preview"><Image src={p.preview.src} alt="" fill sizes="(max-width: 1100px) 92vw, 55vw" /></span>}
@@ -89,6 +143,7 @@ export default function Projects() {
           </div>
         </article>
       ))}
+      {websites.length > 0 && <StaticWebsites projects={websites} open={setOpen} />}
       <div className="more" data-reveal>
         <h3>Smaller experiments</h3>
         <ul>{experiments.map((e) => <li key={e}>{e}</li>)}</ul>
